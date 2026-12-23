@@ -1,4 +1,4 @@
-import { Camera, Cloud, RefreshCw, Save, Trash2, X } from "lucide-react";
+import { Camera, Cloud, RefreshCw, RotateCcwIcon, Save, Trash2, X } from "pulsoicon-react";
 import type { DragEndEvent } from "@dnd-kit/core";
 import type { Profile } from "nfx-ui/types";
 import type { CSSProperties } from "react";
@@ -8,12 +8,11 @@ import { useRef } from "react";
 import { closestCenter, DndContext, KeyboardSensor, PointerSensor, useSensor, useSensors } from "@dnd-kit/core";
 import { horizontalListSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { ResetIcon } from "@radix-ui/react-icons";
 import { Box, Button, Card, Container, Flex, IconButton, Section, Spinner, Text } from "@radix-ui/themes";
 import { useWheelHorizontalScroll } from "nfx-ui/hooks";
 import { useTranslation } from "react-i18next";
 
-import { LucideIcon } from "@/components";
+import { AppIcon } from "@/components";
 
 import { useUserProfileBackgroundUpload } from "../../hooks/useUserProfileBackgroundUpload";
 import styles from "./s.module.css";
@@ -74,7 +73,7 @@ const SortableBackgroundItem = ({ draft, onRemove, removeLabel }: SortableBackgr
         aria-label={removeLabel}
         title={removeLabel}
       >
-        <LucideIcon icon={Trash2} size={14} />
+        <AppIcon icon={Trash2} size={14} />
       </IconButton>
       {isBusy ? (
         <Flex align="center" justify="center" className={styles.ring} style={{ "--profile-background-upload-progress": `${progress}%` } as CSSProperties} aria-label={t("backgroundUpload.status.uploading")}>
@@ -85,7 +84,7 @@ const SortableBackgroundItem = ({ draft, onRemove, removeLabel }: SortableBackgr
       ) : null}
       {isFailed ? (
         <Text as="span" size="1" weight="bold" className={styles.pill}>
-          <LucideIcon icon={X} size={12} />
+          <AppIcon icon={X} size={12} />
           {t("backgroundUpload.status.failed")}
         </Text>
       ) : null}
@@ -123,7 +122,7 @@ const ProfileBackgroundGalleryController = ({ profile }: ProfileBackgroundGaller
       <Flex align="start" justify="between" gap="3" wrap="wrap">
         <Flex direction="column" gap="1" minWidth="0">
           <Flex align="center" gap="1">
-            <LucideIcon icon={Camera} size={16} />
+            <AppIcon icon={Camera} size={16} />
             <Text size="2" weight="medium">
               {t("backgroundUpload.label")}
             </Text>
@@ -137,11 +136,11 @@ const ProfileBackgroundGalleryController = ({ profile }: ProfileBackgroundGaller
 
         <Flex align="center" gap="2" wrap="wrap">
           <Button type="button" variant="outline" size="2" disabled={uploading || confirming || atLimit} onClick={() => fileInputRef.current?.click()}>
-            {uploading ? <ResetIcon /> : <LucideIcon icon={Camera} size={16} />}
+            {uploading ? <RotateCcwIcon size={15} /> : <AppIcon icon={Camera} size={16} />}
             {atLimit ? t("backgroundUpload.full") : t("backgroundUpload.add")}
           </Button>
           <Button type="button" variant="outline" size="2" disabled={!dirty || uploading || confirming} onClick={confirmDrafts}>
-            {confirming ? <Spinner /> : <LucideIcon icon={Save} size={16} />}
+            {confirming ? <Spinner /> : <AppIcon icon={Save} size={16} />}
             {confirming ? t("backgroundUpload.confirming") : t("backgroundUpload.confirm")}
           </Button>
         </Flex>
@@ -168,11 +167,11 @@ const ProfileBackgroundGalleryController = ({ profile }: ProfileBackgroundGaller
           <Flex direction="column" align="center" justify="center" gap="2">
             <Flex align="center" justify="center" className={styles.addIcon}>
               {uploading ? (
-                <LucideIcon icon={RefreshCw} size={24} className={styles.spin} />
+                <AppIcon icon={RefreshCw} size={24} className={styles.spin} />
               ) : drafts.length === 0 ? (
-                <LucideIcon icon={Cloud} size={24} />
+                <AppIcon icon={Cloud} size={24} />
               ) : (
-                <LucideIcon icon={Camera} size={24} />
+                <AppIcon icon={Camera} size={24} />
               )}
             </Flex>
             <Text as="span" size="2">

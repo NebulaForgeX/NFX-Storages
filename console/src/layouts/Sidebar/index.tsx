@@ -2,7 +2,8 @@ import type { ReactNode } from "react";
 
 import { useEffect, useRef, useState } from "react";
 import { Box, Container, Section, Avatar, Button, Flex, IconButton, Text } from "@radix-ui/themes";
-import { AnimatedIcon, type AnimatedIconComponent, ArrowNarrowLeftIcon, ArrowNarrowUpIcon, CpuIcon, DownChevron, FilledBellIcon, GaugeIcon, GearIcon, HeartIcon, LayersIcon, LockIcon, LogoutIcon, PassportIcon, PenIcon, RefreshIcon, RightChevron, ShieldCheck, Stack3Icon, StackIcon, UnorderedListIcon, UserIcon, UsersIcon } from "nfx-ui/icons";
+import { AppIcon } from "@/components";
+import { ArrowNarrowLeftIcon, ArrowNarrowUpIcon, BellFilledIcon, CpuIcon, DownChevron, GaugeIcon, GearIcon, HeartIcon, LayersIcon, LockIcon, LogOutIcon, PassportIcon, PenIcon, RefreshIcon, RightChevron, ShieldCheck, Stack3Icon, StackIcon, UnorderedListIcon, UserIcon, UsersIcon, type PulsoIcon } from "pulsoicon-react";
 import { ProfileKindEnum } from "nfx-ui/enums";
 import { authEventEmitter, authEvents } from "nfx-ui/events";
 import { useCurrentProfile } from "nfx-ui/hooks";
@@ -30,7 +31,7 @@ function MenuLabel({ children, active = false }: { children: ReactNode; active?:
   );
 }
 
-function SectionTitle({ label, icon }: { label: string; icon: AnimatedIconComponent }) {
+function SectionTitle({ label, icon }: { label: string; icon: PulsoIcon }) {
   return (
     <Section className={`${styles.sectionTitleHairline} ${styles.sectionTitleY}`}>
       <Container className={styles.sectionTitleX}>
@@ -38,7 +39,7 @@ function SectionTitle({ label, icon }: { label: string; icon: AnimatedIconCompon
           <Text as="span" size="2" weight="bold">
             {label}
           </Text>
-          <AnimatedIcon icon={icon} size={16} className={styles.sectionTitleIcon} />
+          <AppIcon icon={icon} size={16} className={styles.sectionTitleIcon} />
         </Flex>
       </Container>
     </Section>
@@ -124,8 +125,8 @@ function OverviewSection({ collapsed, broken, onMobileClose }: SectionProps) {
   const active = location.pathname === ROUTES.BROWSER || location.pathname.startsWith(`${ROUTES.BROWSER}/`);
 
   return (
-    <Menu renderExpandIcon={({ open }) => <AnimatedIcon icon={open ? ArrowNarrowUpIcon : DownChevron} size={14} />} menuItemStyles={createMenuItemStyles(collapsed)} closeOnClick>
-      <MenuItem component={<Link to={ROUTES.BROWSER} />} icon={<AnimatedIcon icon={StackIcon} size={18} />} active={active} onClick={() => broken && onMobileClose()}>
+    <Menu renderExpandIcon={({ open }) => <AppIcon icon={open ? ArrowNarrowUpIcon : DownChevron} size={14} />} menuItemStyles={createMenuItemStyles(collapsed)} closeOnClick>
+      <MenuItem component={<Link to={ROUTES.BROWSER} />} icon={<AppIcon icon={StackIcon} size={18} />} active={active} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={active}>{t("sidebar.browser")}</MenuLabel>
       </MenuItem>
     </Menu>
@@ -146,80 +147,80 @@ function MainMenuSection({ collapsed, broken, onMobileClose }: SectionProps) {
     {
       key: "profileOverview",
       to: ROUTES.USER_PROFILE_OVERVIEW,
-      icon: <AnimatedIcon icon={UserIcon} size={16} />,
+      icon: <AppIcon icon={UserIcon} size={16} />,
       label: t("sidebar.profileOverview"),
     },
     {
       key: "profileEdit",
       to: ROUTES.USER_PROFILE_EDIT,
-      icon: <AnimatedIcon icon={PenIcon} size={16} />,
+      icon: <AppIcon icon={PenIcon} size={16} />,
       label: t("sidebar.profileEdit"),
     },
     {
       key: "profileIdentities",
       to: ROUTES.USER_PROFILE_IDENTITIES,
-      icon: <AnimatedIcon icon={PassportIcon} size={16} />,
+      icon: <AppIcon icon={PassportIcon} size={16} />,
       label: t("sidebar.profileIdentities"),
     },
   ];
 
   const bucketSubItems = [
-    { key: "events", to: ROUTES.EVENTS, icon: <AnimatedIcon icon={FilledBellIcon} size={16} />, label: t("sidebar.bucketEvents") },
-    { key: "replication", to: ROUTES.REPLICATION, icon: <AnimatedIcon icon={RefreshIcon} size={16} />, label: t("sidebar.replication") },
-    { key: "lifecycle", to: ROUTES.LIFECYCLE, icon: <AnimatedIcon icon={LayersIcon} size={16} />, label: t("sidebar.lifecycle") },
+    { key: "events", to: ROUTES.EVENTS, icon: <AppIcon icon={BellFilledIcon} size={16} />, label: t("sidebar.bucketEvents") },
+    { key: "replication", to: ROUTES.REPLICATION, icon: <AppIcon icon={RefreshIcon} size={16} />, label: t("sidebar.replication") },
+    { key: "lifecycle", to: ROUTES.LIFECYCLE, icon: <AppIcon icon={LayersIcon} size={16} />, label: t("sidebar.lifecycle") },
   ];
 
   const isProfileChildActive = profileSubItems.some((item) => isActive(item.to));
   const isBucketChildActive = bucketSubItems.some((item) => isActive(item.to));
 
   return (
-    <Menu renderExpandIcon={({ open }) => <AnimatedIcon icon={open ? ArrowNarrowUpIcon : DownChevron} size={14} />} menuItemStyles={createMenuItemStyles(collapsed)} closeOnClick>
+    <Menu renderExpandIcon={({ open }) => <AppIcon icon={open ? ArrowNarrowUpIcon : DownChevron} size={14} />} menuItemStyles={createMenuItemStyles(collapsed)} closeOnClick>
       <SectionTitle label={t("sidebar.mainMenu")} icon={LayersIcon} />
-      <SubMenu label={t("sidebar.profile")} icon={<AnimatedIcon icon={UserIcon} size={18} />} open={profileOpen} onOpenChange={setProfileOpen} active={isProfileChildActive}>
+      <SubMenu label={t("sidebar.profile")} icon={<AppIcon icon={UserIcon} size={18} />} open={profileOpen} onOpenChange={setProfileOpen} active={isProfileChildActive}>
         {profileSubItems.map((item) => (
           <MenuItem key={item.key} component={<Link to={item.to} />} icon={item.icon} active={isActive(item.to)} onClick={() => broken && onMobileClose()}>
             <MenuLabel active={isActive(item.to)}>{item.label}</MenuLabel>
           </MenuItem>
         ))}
       </SubMenu>
-      <MenuItem component={<Link to={ROUTES.ACCESS_KEYS} />} icon={<AnimatedIcon icon={LockIcon} size={18} />} active={isActive(ROUTES.ACCESS_KEYS)} onClick={() => broken && onMobileClose()}>
+      <MenuItem component={<Link to={ROUTES.ACCESS_KEYS} />} icon={<AppIcon icon={LockIcon} size={18} />} active={isActive(ROUTES.ACCESS_KEYS)} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={isActive(ROUTES.ACCESS_KEYS)}>{t("sidebar.accessKeys")}</MenuLabel>
       </MenuItem>
-      <MenuItem component={<Link to={ROUTES.POLICIES} />} icon={<AnimatedIcon icon={ShieldCheck} size={18} />} active={isActive(ROUTES.POLICIES)} onClick={() => broken && onMobileClose()}>
+      <MenuItem component={<Link to={ROUTES.POLICIES} />} icon={<AppIcon icon={ShieldCheck} size={18} />} active={isActive(ROUTES.POLICIES)} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={isActive(ROUTES.POLICIES)}>{t("sidebar.policies")}</MenuLabel>
       </MenuItem>
-      <MenuItem component={<Link to={ROUTES.USERS} />} icon={<AnimatedIcon icon={UsersIcon} size={18} />} active={isActive(ROUTES.USERS)} onClick={() => broken && onMobileClose()}>
+      <MenuItem component={<Link to={ROUTES.USERS} />} icon={<AppIcon icon={UsersIcon} size={18} />} active={isActive(ROUTES.USERS)} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={isActive(ROUTES.USERS)}>{t("sidebar.users")}</MenuLabel>
       </MenuItem>
-      <MenuItem component={<Link to={ROUTES.USER_GROUPS} />} icon={<AnimatedIcon icon={UsersIcon} size={18} />} active={isActive(ROUTES.USER_GROUPS)} onClick={() => broken && onMobileClose()}>
+      <MenuItem component={<Link to={ROUTES.USER_GROUPS} />} icon={<AppIcon icon={UsersIcon} size={18} />} active={isActive(ROUTES.USER_GROUPS)} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={isActive(ROUTES.USER_GROUPS)}>{t("sidebar.userGroups")}</MenuLabel>
       </MenuItem>
-      <MenuItem component={<Link to={ROUTES.IMPORT_EXPORT} />} icon={<AnimatedIcon icon={RefreshIcon} size={18} />} active={isActive(ROUTES.IMPORT_EXPORT)} onClick={() => broken && onMobileClose()}>
+      <MenuItem component={<Link to={ROUTES.IMPORT_EXPORT} />} icon={<AppIcon icon={RefreshIcon} size={18} />} active={isActive(ROUTES.IMPORT_EXPORT)} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={isActive(ROUTES.IMPORT_EXPORT)}>{t("sidebar.importExport")}</MenuLabel>
       </MenuItem>
-      <MenuItem component={<Link to={ROUTES.PERFORMANCE} />} icon={<AnimatedIcon icon={GaugeIcon} size={18} />} active={isActive(ROUTES.PERFORMANCE)} onClick={() => broken && onMobileClose()}>
+      <MenuItem component={<Link to={ROUTES.PERFORMANCE} />} icon={<AppIcon icon={GaugeIcon} size={18} />} active={isActive(ROUTES.PERFORMANCE)} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={isActive(ROUTES.PERFORMANCE)}>{t("sidebar.performance")}</MenuLabel>
       </MenuItem>
-      <MenuItem component={<Link to={ROUTES.POOLS} />} icon={<AnimatedIcon icon={CpuIcon} size={18} />} active={isActive(ROUTES.POOLS)} onClick={() => broken && onMobileClose()}>
+      <MenuItem component={<Link to={ROUTES.POOLS} />} icon={<AppIcon icon={CpuIcon} size={18} />} active={isActive(ROUTES.POOLS)} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={isActive(ROUTES.POOLS)}>{t("sidebar.pools")}</MenuLabel>
       </MenuItem>
-      <SubMenu label={t("sidebar.bucketSetting")} icon={<AnimatedIcon icon={GearIcon} size={18} />} open={bucketOpen} onOpenChange={setBucketOpen} active={isBucketChildActive}>
+      <SubMenu label={t("sidebar.bucketSetting")} icon={<AppIcon icon={GearIcon} size={18} />} open={bucketOpen} onOpenChange={setBucketOpen} active={isBucketChildActive}>
         {bucketSubItems.map((item) => (
           <MenuItem key={item.key} component={<Link to={item.to} />} icon={item.icon} active={isActive(item.to)} onClick={() => broken && onMobileClose()}>
             <MenuLabel active={isActive(item.to)}>{item.label}</MenuLabel>
           </MenuItem>
         ))}
       </SubMenu>
-      <MenuItem component={<Link to={ROUTES.TIERS} />} icon={<AnimatedIcon icon={CpuIcon} size={18} />} active={isActive(ROUTES.TIERS)} onClick={() => broken && onMobileClose()}>
+      <MenuItem component={<Link to={ROUTES.TIERS} />} icon={<AppIcon icon={CpuIcon} size={18} />} active={isActive(ROUTES.TIERS)} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={isActive(ROUTES.TIERS)}>{t("sidebar.tiers")}</MenuLabel>
       </MenuItem>
-      <MenuItem component={<Link to={ROUTES.EVENTS_TARGET} />} icon={<AnimatedIcon icon={Stack3Icon} size={18} />} active={isActive(ROUTES.EVENTS_TARGET)} onClick={() => broken && onMobileClose()}>
+      <MenuItem component={<Link to={ROUTES.EVENTS_TARGET} />} icon={<AppIcon icon={Stack3Icon} size={18} />} active={isActive(ROUTES.EVENTS_TARGET)} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={isActive(ROUTES.EVENTS_TARGET)}>{t("sidebar.eventsTarget")}</MenuLabel>
       </MenuItem>
-      <MenuItem component={<Link to={ROUTES.SSE} />} icon={<AnimatedIcon icon={LockIcon} size={18} />} active={isActive(ROUTES.SSE)} onClick={() => broken && onMobileClose()}>
+      <MenuItem component={<Link to={ROUTES.SSE} />} icon={<AppIcon icon={LockIcon} size={18} />} active={isActive(ROUTES.SSE)} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={isActive(ROUTES.SSE)}>{t("sidebar.sse")}</MenuLabel>
       </MenuItem>
-      <MenuItem component={<Link to={ROUTES.LICENSE} />} icon={<AnimatedIcon icon={HeartIcon} size={18} />} active={isActive(ROUTES.LICENSE)} onClick={() => broken && onMobileClose()}>
+      <MenuItem component={<Link to={ROUTES.LICENSE} />} icon={<AppIcon icon={HeartIcon} size={18} />} active={isActive(ROUTES.LICENSE)} onClick={() => broken && onMobileClose()}>
         <MenuLabel active={isActive(ROUTES.LICENSE)}>{t("sidebar.license")}</MenuLabel>
       </MenuItem>
     </Menu>
@@ -232,11 +233,11 @@ function SettingsSection({ collapsed, broken, onMobileClose }: SectionProps) {
   const isActive = (to: string) => location.pathname === to || location.pathname.startsWith(`${to}/`);
 
   return (
-    <Menu renderExpandIcon={({ open }) => <AnimatedIcon icon={open ? ArrowNarrowUpIcon : DownChevron} size={14} />} menuItemStyles={createMenuItemStyles(collapsed)} closeOnClick>
+    <Menu renderExpandIcon={({ open }) => <AppIcon icon={open ? ArrowNarrowUpIcon : DownChevron} size={14} />} menuItemStyles={createMenuItemStyles(collapsed)} closeOnClick>
       <SectionTitle label={t("sidebar.settings")} icon={GearIcon} />
       <MenuItem
         component={<Link to={ROUTES.USER_SETTINGS} />}
-        icon={<AnimatedIcon icon={GearIcon} size={18} />}
+        icon={<AppIcon icon={GearIcon} size={18} />}
         active={isActive(ROUTES.USER_SETTINGS)}
         onClick={() => broken && onMobileClose()}
       >
@@ -377,7 +378,7 @@ function Sidebar() {
                         aria-expanded={!collapsed}
                         onClick={() => (broken ? setToggled(false) : setCollapsed((value) => !value))}
                       >
-                        <AnimatedIcon icon={collapsed ? RightChevron : ArrowNarrowLeftIcon} size={14} />
+                        <AppIcon icon={collapsed ? RightChevron : ArrowNarrowLeftIcon} size={14} />
                       </IconButton>
               </Box>
               </Section>
@@ -406,7 +407,7 @@ function Sidebar() {
                 <Box className={`${styles.logoutRadius} ${styles.logoutFill}`}>
                       <Container className={collapsed ? styles.logoutInsetCollapsed : styles.logoutInsetX}>
                         <Flex align="center" justify={collapsed ? "center" : "start"} gap="3" className={styles.logoutInk}>
-                          <AnimatedIcon icon={LogoutIcon} size={18} />
+                          <AppIcon icon={LogOutIcon} size={18} />
                           {!collapsed && t("sidebar.logout")}
                         </Flex>
                       </Container>
@@ -428,7 +429,7 @@ function Sidebar() {
               <Section my="3">
                 <Box className={styles.mobileShadow}>
                   <IconButton variant="ghost" color="gray" size="3" className={`${styles.mobileFill} ${styles.mobileInk}`} onClick={() => setToggled(true)} aria-label={t("sidebar.openMenu")}>
-                    <AnimatedIcon icon={UnorderedListIcon} size={18} />
+                    <AppIcon icon={UnorderedListIcon} size={18} />
                   </IconButton>
                 </Box>
               </Section>

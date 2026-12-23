@@ -1,11 +1,11 @@
-import { ArrowLeft, Camera, ChevronRight, Save, Trash2 } from "lucide-react";
+import { ArrowLeft, Camera, ChevronRight, Save, Trash2 } from "pulsoicon-react";
 import type { Profile } from "nfx-ui/types";
 
 import { useRef } from "react";
 import { Container, Box, Section, Button, Card, Flex, Text } from "@radix-ui/themes";
 import { useTranslation } from "react-i18next";
 
-import { LucideIcon } from "@/components";
+import { AppIcon } from "@/components";
 
 import { isUserProfileBackgroundDraftBusy } from "../drafts";
 import styles from "./s.module.css";
@@ -46,11 +46,11 @@ export default function BackgroundGallery({ profile }: { profile: Profile.Respon
             </Flex>
             <Flex gap="2" wrap="wrap" align="center">
             <Button type="button" size="2" variant="outline" disabled={uploading || confirming || atLimit} onClick={() => fileInputRef.current?.click()}>
-              <LucideIcon icon={Camera} size={14} />
+              <AppIcon icon={Camera} size={14} />
               {atLimit ? t("backgroundUpload.full") : t("backgroundUpload.add")}
             </Button>
             <Button type="button" size="2" disabled={!dirty || uploading || confirming} loading={confirming} onClick={() => void confirmDrafts()}>
-              <LucideIcon icon={Save} size={14} />
+              <AppIcon icon={Save} size={14} />
               {confirming ? t("backgroundUpload.confirming") : t("backgroundUpload.confirm")}
             </Button>
           </Flex>
@@ -108,7 +108,7 @@ export default function BackgroundGallery({ profile }: { profile: Profile.Respon
                       onClick={() => moveDraft(draft.imageId, -1)}
                       aria-label={t("backgroundUpload.moveLeft")}
                     >
-                      <LucideIcon icon={ArrowLeft} size={12} />
+                      <AppIcon icon={ArrowLeft} size={12} />
                     </Button>
                     <Button
                       type="button"
@@ -119,10 +119,10 @@ export default function BackgroundGallery({ profile }: { profile: Profile.Respon
                       onClick={() => moveDraft(draft.imageId, 1)}
                       aria-label={t("backgroundUpload.moveRight")}
                     >
-                      <LucideIcon icon={ChevronRight} size={12} />
+                      <AppIcon icon={ChevronRight} size={12} />
                     </Button>
                     <Button type="button" size="1" variant="outline" color="red" disabled={busy} onClick={() => removeDraft(draft.imageId)} aria-label={t("backgroundUpload.remove")}>
-                      <LucideIcon icon={Trash2} size={12} />
+                      <AppIcon icon={Trash2} size={12} />
                     </Button>
                   </Flex>
                   </Box>

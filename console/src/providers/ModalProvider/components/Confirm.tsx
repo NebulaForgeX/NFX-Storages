@@ -1,6 +1,6 @@
-import { Info } from "lucide-react";
+import { Info } from "pulsoicon-react";
 import { Button, Dialog, Flex, Text } from "@radix-ui/themes";
-import LucideIcon from "@/components/LucideIcon";
+import AppIcon from "@/components/AppIcon";
 import { hideModal, useModalStore } from "@/stores/modal";
 
 const Confirm = () => {
@@ -34,7 +34,7 @@ const Confirm = () => {
       <Dialog.Content maxWidth="420px">
         <Flex direction="column" gap="3">
           <Flex align="center" gap="2">
-            <LucideIcon icon={Info} size={20} />
+            <AppIcon icon={Info} size={20} />
             <Dialog.Title mb="0">{title || "Confirm"}</Dialog.Title>
           </Flex>
           <Text as="p" color="gray" size="2">

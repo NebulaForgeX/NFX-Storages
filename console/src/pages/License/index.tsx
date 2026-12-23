@@ -1,4 +1,4 @@
-import { HeartIcon } from "nfx-ui/icons";
+import { HeartIcon } from "pulsoicon-react";
 import { useTranslation } from "react-i18next";
 
 import { EmptyState, PageHeader, PropertyList } from "@/components";

@@ -1,4 +1,4 @@
-import { UserIcon } from "nfx-ui/icons";
+import { UserIcon } from "pulsoicon-react";
 import { Box, Section, Avatar, Button, Card, Flex, Grid, Text } from "@radix-ui/themes";
 import { useCurrentProfile } from "nfx-ui/hooks";
 import { useTranslation } from "react-i18next";

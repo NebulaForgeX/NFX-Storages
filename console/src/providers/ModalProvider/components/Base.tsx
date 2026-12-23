@@ -1,7 +1,6 @@
-import { Check, Info, X, type LucideIcon as LucideGlyph } from "lucide-react";
-import { CheckIcon } from "@radix-ui/react-icons";
+import { Check, CheckIcon, Info, X, type PulsoIcon as LucideGlyph } from "pulsoicon-react";
 import { Button, Dialog, Flex, Text } from "@radix-ui/themes";
-import { LucideIcon } from "@/components";
+import { AppIcon } from "@/components";
 import { hideModal, useModalStore } from "@/stores/modal";
 
 const TYPE_CONFIG: Record<string, { icon: LucideGlyph; color: "green" | "red" | "blue" }> = {
@@ -34,14 +33,14 @@ const Base = () => {
       <Dialog.Content maxWidth="420px">
         <Flex direction="column" align="center" gap="3">
           <Text color={config.color}>
-            <LucideIcon icon={config.icon} size={28} strokeWidth={1.8} />
+            <AppIcon icon={config.icon} size={28} strokeWidth={1.8} />
           </Text>
           {title ? <Dialog.Title>{title}</Dialog.Title> : null}
           <Text as="p" align="center" color="gray" size="2">
             {message || "No message"}
           </Text>
           <Button onClick={handleClose} style={{ width: "100%" }}>
-            <CheckIcon />
+            <CheckIcon size={15} />
             {confirmText || "OK"}
           </Button>
         </Flex>

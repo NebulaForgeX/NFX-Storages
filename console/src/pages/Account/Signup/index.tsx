@@ -1,4 +1,4 @@
-import { AnimatedIcon, ArrowNarrowRightIcon } from "nfx-ui/icons";
+import { ArrowNarrowRightIcon } from "pulsoicon-react";
 import { useMemo } from "react";
 import { Box, Button, Container, Flex, Grid, Heading, Link, Section, Text } from "@radix-ui/themes";
 import { AuthSignupPlatformEnum, LanguageEnum } from "nfx-ui/enums";
@@ -8,7 +8,7 @@ import { usePreferenceStore } from "nfx-ui/stores";
 import { FormProvider, SubmitHandler } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { Logo, PreferencesPopover } from "@/components";
+import { AppIcon, Logo, PreferencesPopover } from "@/components";
 import { routerEventEmitter } from "@/events/router";
 import {
   SignupConfirmPasswordController,
@@ -146,7 +146,7 @@ export default function SignupPage() {
                       <SignupRememberController />
                       <Button type="submit" size="3" loading={signup.isPending} radius="none">
                         {t("submit")}
-                        <AnimatedIcon icon={ArrowNarrowRightIcon} size={16} />
+                        <AppIcon icon={ArrowNarrowRightIcon} size={16} />
                       </Button>
                     </form>
                   </Flex>

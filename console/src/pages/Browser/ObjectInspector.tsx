@@ -1,4 +1,4 @@
-import { FileDescriptionIcon, LayersIcon, LockIcon, ShieldCheck } from "nfx-ui/icons";
+import { FileDescriptionIcon, LayersIcon, LockIcon, ShieldCheck } from "pulsoicon-react";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 

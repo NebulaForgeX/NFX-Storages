@@ -1,4 +1,4 @@
-import { GaugeIcon } from "nfx-ui/icons";
+import { GaugeIcon } from "pulsoicon-react";
 import { useTranslation } from "react-i18next";
 
 import { Section, Button, Heading } from "@radix-ui/themes";

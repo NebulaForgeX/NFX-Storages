@@ -1,4 +1,5 @@
-import { AnimatedIcon, EyeIcon, EyeOffIcon } from "nfx-ui/icons";
+import { AppIcon } from "@/components";
+import { EyeIcon, EyeOffIcon } from "pulsoicon-react";
 import type { SignupFormData } from "nfx-ui/schemas";
 
 import { useState } from "react";
@@ -41,7 +42,7 @@ const LoginPasswordController = () => {
                 aria-label={visible ? t("form.hidePassword") : t("form.showPassword")}
                 onClick={() => setVisible((v) => !v)}
               >
-                <AnimatedIcon icon={visible ? EyeOffIcon : EyeIcon} size={14} />
+                <AppIcon icon={visible ? EyeOffIcon : EyeIcon} size={14} />
               </IconButton>
             </TextField.Slot>
           </TextField.Root>
@@ -77,7 +78,7 @@ const SignupPasswordController = () => {
           <TextField.Root {...field} id={field.name} size="3" type={visible ? "text" : "password"} placeholder={t("passwordPlaceholder")} autoComplete="new-password">
             <TextField.Slot side="right">
               <IconButton type="button" variant="ghost" size="1" color="gray" aria-label={t("passwordLabel")} onClick={() => setVisible((v) => !v)}>
-                <AnimatedIcon icon={visible ? EyeOffIcon : EyeIcon} size={14} />
+                <AppIcon icon={visible ? EyeOffIcon : EyeIcon} size={14} />
               </IconButton>
             </TextField.Slot>
           </TextField.Root>
@@ -116,7 +117,7 @@ const SignupConfirmPasswordController = ({ label, placeholder }: SignupConfirmPa
           <TextField.Root {...field} id={field.name} size="3" type={visible ? "text" : "password"} placeholder={placeholder ?? t("confirmPlaceholder")} autoComplete="new-password">
             <TextField.Slot side="right">
               <IconButton type="button" variant="ghost" size="1" color="gray" aria-label={label ?? t("confirmLabel")} onClick={() => setVisible((v) => !v)}>
-                <AnimatedIcon icon={visible ? EyeOffIcon : EyeIcon} size={14} />
+                <AppIcon icon={visible ? EyeOffIcon : EyeIcon} size={14} />
               </IconButton>
             </TextField.Slot>
           </TextField.Root>

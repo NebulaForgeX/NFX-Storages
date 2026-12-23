@@ -1,12 +1,11 @@
-import { PenIcon } from "nfx-ui/icons";
-import { Upload } from "lucide-react";
+import { PenIcon, Upload } from "pulsoicon-react";
 import { useRef, useState } from "react";
 import { Box, Section, Avatar, Button, Card, Flex, Text, TextArea, TextField } from "@radix-ui/themes";
 import { systemEventEmitter } from "nfx-ui/events";
 import { useConfirmImageUpload, useConfirmProfileAvatar, useCurrentProfile, useDeleteImage, usePatchProfile, usePrepareImageUpload } from "nfx-ui/hooks";
 import { useTranslation } from "react-i18next";
 
-import { LucideIcon, PageHeader } from "@/components";
+import { AppIcon, PageHeader } from "@/components";
 import { PageFrame } from "@/layouts";
 import { buildImageUrl, buildProfilePatch, compressImage, getApiErrorMessage, getCommandMessage, isEmptyPatch, resolveAccountInitial, safeNullable, safeStringable } from "@/utils";
 
@@ -96,7 +95,7 @@ function AvatarSection() {
             </Flex>
             <Flex gap="2" wrap="wrap" align="center">
               <Button size="2" variant="outline" disabled={busy} onClick={() => fileRef.current?.click()}>
-                <LucideIcon icon={Upload} size={14} />
+                <AppIcon icon={Upload} size={14} />
                 {busy ? t("avatar.uploading") : t("avatar.choose")}
               </Button>
               <Button size="2" disabled={!pendingImageId || busy} onClick={() => void handleConfirm()}>

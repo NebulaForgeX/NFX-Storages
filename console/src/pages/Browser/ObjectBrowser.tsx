@@ -1,4 +1,4 @@
-import { StackIcon } from "nfx-ui/icons";
+import { StackIcon } from "pulsoicon-react";
 import { useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";

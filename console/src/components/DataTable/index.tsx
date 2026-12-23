@@ -1,8 +1,6 @@
-import { StackIcon } from "nfx-ui/icons";
-import type { AnimatedIconComponent } from "nfx-ui/icons";
+import { DotsHorizontalIcon, StackIcon, type PulsoIcon } from "pulsoicon-react";
 import type { ReactNode } from "react";
 
-import { DotsHorizontalIcon } from "@radix-ui/react-icons";
 import { Box, DropdownMenu, Flex, IconButton, Section, Spinner, Table, Text } from "@radix-ui/themes";
 
 import EmptyState from "../EmptyState";
@@ -27,7 +25,7 @@ interface DataTableProps<T> {
   rows: T[];
   rowKey: (row: T) => string;
   empty?: string;
-  emptyIcon?: AnimatedIconComponent;
+  emptyIcon?: PulsoIcon;
   loading?: boolean;
   onRowClick?: (row: T) => void;
   actions?: (row: T) => RowAction[];
@@ -94,7 +92,7 @@ export function DataTable<T>({
                     <DropdownMenu.Root>
                       <DropdownMenu.Trigger>
                         <IconButton size="1" variant="ghost" aria-label="Actions">
-                          <DotsHorizontalIcon />
+                          <DotsHorizontalIcon size={15} />
                         </IconButton>
                       </DropdownMenu.Trigger>
                       <DropdownMenu.Content align="end">

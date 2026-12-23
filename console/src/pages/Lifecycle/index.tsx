@@ -1,4 +1,4 @@
-import { LayersIcon } from "nfx-ui/icons";
+import { LayersIcon } from "pulsoicon-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 

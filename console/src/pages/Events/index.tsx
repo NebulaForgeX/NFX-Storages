@@ -1,4 +1,4 @@
-import { FilledBellIcon } from "nfx-ui/icons";
+import { BellFilledIcon } from "pulsoicon-react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -15,7 +15,7 @@ export default function EventsPage() {
   return (
     <PageFrame>
       <PageHeader
-        icon={FilledBellIcon}
+        icon={BellFilledIcon}
         title={t("Events")}
         actions={<BucketSelect value={bucket} onChange={setBucket} placeholder={t("Please select bucket")} />}
       />

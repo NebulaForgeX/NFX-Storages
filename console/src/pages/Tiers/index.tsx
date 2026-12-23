@@ -1,4 +1,4 @@
-import { CpuIcon } from "nfx-ui/icons";
+import { CpuIcon } from "pulsoicon-react";
 import { useState, type ChangeEvent } from "react";
 import { useTranslation } from "react-i18next";
 

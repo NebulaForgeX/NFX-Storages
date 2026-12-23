@@ -1,4 +1,4 @@
-import { Check, RefreshCw, Save } from "lucide-react";
+import { Check, RefreshCw, Save } from "pulsoicon-react";
 import type { ReactNode } from "react";
 
 import { useEffect, useState } from "react";
@@ -21,7 +21,7 @@ import {
 } from "nfx-ui/themes";
 import { useTranslation } from "react-i18next";
 
-import { LucideIcon } from "@/components";
+import { AppIcon } from "@/components";
 
 import styles from "./s.module.css";
 
@@ -136,7 +136,7 @@ export default function ThemeSettings() {
                   >
                     <Box className={`${styles.swatch} ${styles.swatchRadius} ${styles.swatchEdge}`} style={{ background: swatchVar(c) }}>
                       <Flex align="center" justify="center" width="100%" height="100%">
-                        {active ? <LucideIcon icon={Check} size={12} color={swatchContrast(c)} /> : null}
+                        {active ? <AppIcon icon={Check} size={12} color={swatchContrast(c)} /> : null}
                       </Flex>
                     </Box>
                   </Button>
@@ -164,7 +164,7 @@ export default function ThemeSettings() {
                   >
                     <Box className={`${styles.swatch} ${styles.swatchRadius} ${styles.swatchEdge}`} style={{ background: swatchVar(c) }}>
                       <Flex align="center" justify="center" width="100%" height="100%">
-                        {active ? <LucideIcon icon={Check} size={12} color={swatchContrast(c)} /> : null}
+                        {active ? <AppIcon icon={Check} size={12} color={swatchContrast(c)} /> : null}
                       </Flex>
                     </Box>
                   </Button>
@@ -292,7 +292,7 @@ export default function ThemeSettings() {
             </Text></Container>
           ) : null}
           <Button type="button" variant="outline" color="gray" size="2" onClick={() => setDraft(toDraft(themePreference))} disabled={!dirty || saving}>
-            <LucideIcon icon={RefreshCw} size={14} />
+            <AppIcon icon={RefreshCw} size={14} />
             {t("actions.reset")}
           </Button>
           <Button
@@ -308,7 +308,7 @@ export default function ThemeSettings() {
               }
             }}
           >
-            <LucideIcon icon={Save} size={14} />
+            <AppIcon icon={Save} size={14} />
             {t("actions.saveTheme")}
           </Button>
         </Flex>

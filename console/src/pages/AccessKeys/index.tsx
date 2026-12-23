@@ -1,4 +1,4 @@
-import { LockIcon } from "nfx-ui/icons";
+import { LockIcon } from "pulsoicon-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 

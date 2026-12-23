@@ -1,10 +1,10 @@
-import { Settings, User } from "lucide-react";
+import { Settings, User } from "pulsoicon-react";
 import { Box, Container, Section, Avatar, Button, Flex, Text } from "@radix-ui/themes";
 import { ProfileKindEnum } from "nfx-ui/enums";
 import { useCurrentProfile } from "nfx-ui/hooks";
 import { useTranslation } from "react-i18next";
 
-import { LucideIcon } from "@/components";
+import { AppIcon } from "@/components";
 import { routerEventEmitter } from "@/events/router";
 import { ROUTES } from "@/navigations";
 import { buildImageUrl, resolveAccountDisplayName, resolveAccountInitial, safeNullable } from "@/utils";
@@ -38,11 +38,11 @@ export default function UserTopBar() {
             </Flex>
             <Flex align="center" gap="2" wrap="wrap">
               <Button size="2" variant="outline" color="gray" onClick={() => routerEventEmitter.navigate({ to: ROUTES.USER_PROFILE_OVERVIEW })}>
-                <LucideIcon icon={User} size={14} />
+                <AppIcon icon={User} size={14} />
                 {t("header.profile")}
               </Button>
               <Button size="2" variant="outline" color="gray" onClick={() => routerEventEmitter.navigate({ to: ROUTES.USER_SETTINGS })}>
-                <LucideIcon icon={Settings} size={14} />
+                <AppIcon icon={Settings} size={14} />
                 {t("sidebar.settingsItem")}
               </Button>
             </Flex>

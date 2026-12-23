@@ -1,7 +1,7 @@
 export { default as Logo } from "./Logo";
 export type { LogoProps } from "./Logo";
-export { default as LucideIcon } from "./LucideIcon";
-export type { LucideIconProps } from "./LucideIcon";
+export { default as AppIcon } from "./AppIcon";
+export type { AppIconProps } from "./AppIcon";
 export { default as Suspense } from "./Suspense";
 export type { SuspenseProps } from "./Suspense";
 export { default as CardHeader } from "./CardHeader";

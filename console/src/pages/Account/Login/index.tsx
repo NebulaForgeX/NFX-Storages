@@ -1,4 +1,4 @@
-import { AnimatedIcon, ArrowNarrowRightIcon, RightChevron, ShieldCheck, UsersIcon } from "nfx-ui/icons";
+import { ArrowNarrowRightIcon, RightChevron, ShieldCheck, UsersIcon } from "pulsoicon-react";
 import type { Login } from "nfx-ui/types";
 
 import { useMemo, useState } from "react";
@@ -10,7 +10,7 @@ import { LoginFormData, LoginWithPhoneFormData, useInitLoginForm, useInitLoginWi
 import { FormProvider, SubmitHandler } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { Logo } from "@/components";
+import { AppIcon, Logo } from "@/components";
 import { routerEventEmitter } from "@/events/router";
 import { LoginEmailController, LoginPasswordController, LoginPhoneController, LoginRememberController } from "@/features/account";
 import { ROUTES } from "@/navigations";
@@ -163,7 +163,7 @@ export default function LoginPage() {
                     return (
                       <Flex key={group.kind} direction="column" gap="1" data-auth-motion>
                         <Flex align="center" gap="2">
-                          <AnimatedIcon icon={isAuthority ? ShieldCheck : UsersIcon} size={14} />
+                          <AppIcon icon={isAuthority ? ShieldCheck : UsersIcon} size={14} />
                           <Text size="2" weight="bold">
                             {kindLabel}
                           </Text>
@@ -205,7 +205,7 @@ export default function LoginPage() {
                                       {place || roles.map((role) => t(`selectProfile.roles.${role}`, { defaultValue: role })).join(" · ") || kindLabel}
                                     </Text>
                                   </Flex>
-                                  {selectProfile.isPending ? <Spinner size="2" /> : <AnimatedIcon icon={RightChevron} size={16} />}
+                                  {selectProfile.isPending ? <Spinner size="2" /> : <AppIcon icon={RightChevron} size={16} />}
                                 </Grid>
                               </Section>
                               </Box>
@@ -246,7 +246,7 @@ export default function LoginPage() {
                             <LoginRememberController />
                             <Button type="submit" size="3" loading={loginEmail.isPending} radius="none" className={styles.fullWidth}>
                               {t("form.submit")}
-                              <AnimatedIcon icon={ArrowNarrowRightIcon} size={16} />
+                              <AppIcon icon={ArrowNarrowRightIcon} size={16} />
                             </Button>
                           </form>
                         </Flex>
@@ -261,7 +261,7 @@ export default function LoginPage() {
                             <LoginRememberController />
                             <Button type="submit" size="3" loading={loginPhone.isPending} radius="none" className={styles.fullWidth}>
                               {t("form.submit")}
-                              <AnimatedIcon icon={ArrowNarrowRightIcon} size={16} />
+                              <AppIcon icon={ArrowNarrowRightIcon} size={16} />
                             </Button>
                           </form>
                         </Flex>

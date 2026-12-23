@@ -1,4 +1,4 @@
-import { CpuIcon } from "nfx-ui/icons";
+import { CpuIcon } from "pulsoicon-react";
 import { useTranslation } from "react-i18next";
 
 import { Button } from "@radix-ui/themes";

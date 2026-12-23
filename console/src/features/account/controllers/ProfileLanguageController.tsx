@@ -1,4 +1,4 @@
-import { Globe } from "lucide-react";
+import { Globe } from "pulsoicon-react";
 import type { UserProfileEditFormData } from "nfx-ui/schemas";
 
 import { Flex, Select, Text } from "@radix-ui/themes";
@@ -6,7 +6,7 @@ import { Language, LANGUAGE_VALUES, LanguageEnum } from "nfx-ui/enums";
 import { Controller, useFormContext } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 
-import { LucideIcon } from "@/components";
+import { AppIcon } from "@/components";
 
 export const ProfileLanguageController = () => {
   const { t } = useTranslation("pages.User.Profile.Edit");
@@ -26,7 +26,7 @@ export const ProfileLanguageController = () => {
         <Flex direction="column" gap="1" width="100%">
           <Text as="label" size="2" weight="medium" htmlFor={field.name}>
             <Flex as="span" align="center" gap="1">
-              <LucideIcon icon={Globe} size={16} />
+              <AppIcon icon={Globe} size={16} />
               {t("edit.profileLanguage")}
             </Flex>
           </Text>

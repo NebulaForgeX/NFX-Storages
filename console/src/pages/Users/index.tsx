@@ -1,4 +1,4 @@
-import { UsersIcon } from "nfx-ui/icons";
+import { UsersIcon } from "pulsoicon-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 

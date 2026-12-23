@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
 
 import { Box, Container, Flex, Heading, Section, Text } from "@radix-ui/themes";
-import { AnimatedIcon, type AnimatedIconComponent } from "nfx-ui/icons";
+import { AppIcon } from "@/components";
+import type { PulsoIcon } from "pulsoicon-react";
 
 import styles from "./s.module.css";
 
 export type EmptyStateProps = {
-  icon?: AnimatedIconComponent;
+  icon?: PulsoIcon;
   title: ReactNode;
   description?: ReactNode;
   action?: ReactNode;
@@ -20,7 +21,7 @@ export default function EmptyState({ icon, title, description, action }: EmptySt
           {icon ? (
             <Box className={styles.icon}>
               <Flex align="center" justify="center" width="100%" height="100%">
-                <AnimatedIcon icon={icon} size={24} />
+                <AppIcon icon={icon} size={24} />
               </Flex>
             </Box>
           ) : null}

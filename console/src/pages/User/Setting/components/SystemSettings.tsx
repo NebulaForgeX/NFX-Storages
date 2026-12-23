@@ -1,10 +1,10 @@
-import { Bell, Save } from "lucide-react";
+import { Bell, Save } from "pulsoicon-react";
 import { useEffect, useState } from "react";
 import { Button, Card, Checkbox, Flex, Text } from "@radix-ui/themes";
 import { useCurrentProfile, useUpdateProfileSettings } from "nfx-ui/hooks";
 import { useTranslation } from "react-i18next";
 
-import { LucideIcon } from "@/components";
+import { AppIcon } from "@/components";
 
 export default function SystemSettings() {
   const { t } = useTranslation("pages.User.Setting", {
@@ -32,7 +32,7 @@ export default function SystemSettings() {
           <Text as="label" size="2">
             <Flex align="center" gap="2">
               <Checkbox checked={loginNotification} onCheckedChange={(c) => setLoginNotification(c === true)} />
-              <LucideIcon icon={Bell} size={14} />
+              <AppIcon icon={Bell} size={14} />
               {t("loginEmailNotification")}
             </Flex>
           </Text>
@@ -42,7 +42,7 @@ export default function SystemSettings() {
         </Flex>
         <Flex justify="end" gap="2">
           <Button size="2" disabled={!dirty || update.isPending} loading={update.isPending} onClick={() => update.mutate({ loginNotification })}>
-            <LucideIcon icon={Save} size={14} />
+            <AppIcon icon={Save} size={14} />
             {t("save")}
           </Button>
         </Flex>

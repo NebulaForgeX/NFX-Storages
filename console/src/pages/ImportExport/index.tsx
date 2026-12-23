@@ -1,4 +1,4 @@
-import { RefreshIcon } from "nfx-ui/icons";
+import { RefreshIcon } from "pulsoicon-react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 

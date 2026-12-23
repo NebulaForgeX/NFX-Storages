@@ -1,6 +1,6 @@
 import type { AccentColorEnum, GrayColorEnum } from "nfx-ui/enums";
 
-import { CheckIcon, GearIcon } from "@radix-ui/react-icons";
+import { CheckIcon, GearIcon } from "pulsoicon-react";
 import { Box, Button, Flex, IconButton, Popover, RadioCards, SegmentedControl, Separator, Text } from "@radix-ui/themes";
 import { AccentColor, Appearance, GrayColor, Language, LANGUAGE_VALUES, PanelBackground, Radius, RadiusEnum, Scaling } from "nfx-ui/enums";
 import { useBaseLabel, useLanguageLabel, useSyncPreference } from "nfx-ui/hooks";
@@ -50,7 +50,7 @@ function PreferencesPopover({ triggerVariant = "outline" }: PreferencesPopoverPr
     <Popover.Root>
       <Popover.Trigger>
         <IconButton variant={triggerVariant} size="2" aria-label={t("header.preferences")}>
-          <GearIcon />
+          <GearIcon size={15} />
         </IconButton>
       </Popover.Trigger>
       <Popover.Content width="400px" side="bottom" align="end" sideOffset={8}>
@@ -78,7 +78,7 @@ function PreferencesPopover({ triggerVariant = "outline" }: PreferencesPopoverPr
                     onClick={() => syncPreference({ theme: { accent: AccentColor(c) } })}
                   >
                     <Flex align="center" justify="center" className={`${styles.swatch} ${styles.swatchRadius} ${styles.swatchEdge}`} style={{ background: swatchVar(c) }}>
-                      {active ? <CheckIcon color={swatchContrast(c)} width={11} height={11} /> : null}
+                      {active ? <CheckIcon color={swatchContrast(c)} size={11} /> : null}
                     </Flex>
                   </Button>
                 );
@@ -105,7 +105,7 @@ function PreferencesPopover({ triggerVariant = "outline" }: PreferencesPopoverPr
                     onClick={() => syncPreference({ theme: { gray: GrayColor(c) } })}
                   >
                     <Flex align="center" justify="center" className={`${styles.swatch} ${styles.swatchRadius} ${styles.swatchEdge}`} style={{ background: swatchVar(c) }}>
-                      {active ? <CheckIcon color={swatchContrast(c)} width={11} height={11} /> : null}
+                      {active ? <CheckIcon color={swatchContrast(c)} size={11} /> : null}
                     </Flex>
                   </Button>
                 );

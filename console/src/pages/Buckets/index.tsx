@@ -1,4 +1,4 @@
-import { GearIcon } from "nfx-ui/icons";
+import { GearIcon } from "pulsoicon-react";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
 import { useTranslation } from "react-i18next";

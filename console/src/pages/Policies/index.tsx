@@ -1,4 +1,4 @@
-import { ShieldCheck } from "nfx-ui/icons";
+import { ShieldCheck } from "pulsoicon-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 

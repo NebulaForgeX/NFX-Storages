@@ -1,4 +1,4 @@
-import { UsersIcon } from "nfx-ui/icons";
+import { UsersIcon } from "pulsoicon-react";
 import type { Profile } from "nfx-ui/types";
 
 import { useState } from "react";
